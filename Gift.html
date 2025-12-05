@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #ff89c6; /* smooth pink background */
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .birthday-text {
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        opacity: 0;
+        animation: fadeIn 2s forwards 1s;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 2.5rem;
+        color: red;
+        animation: floatUp 4s ease-in infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(40px) scale(0.8); opacity: 0; }
+        30% { opacity: 1; }
+        100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    .final-msg {
+        font-size: 1.8rem;
+        color: white;
+        margin-top: 40px;
+        opacity: 0;
+        animation: fadeIn 2s forwards 5.5s;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="birthday-text">🎉 Happy Birthday Girl🥂❤️<br> Wish You The Absolute Best Nissi</div>
+    <div class="final-msg">Now text.... <strong>"Badman"</strong> to Badman 😏</div>
+</div>
+
+<!-- Hearts generator -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤️";
+
+        heart.style.left = Math.random() * 90 + "%";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    // Spawn a heart every 400ms
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>

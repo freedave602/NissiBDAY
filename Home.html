@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Poppins", sans-serif; background: #ffe6f7; color: #333; overflow-x: hidden; }
+    .center { display: flex; justify-content: center; align-items: center; text-align: center; }
+
+    /* --- Landing Section --- */
+    #landing { height: 100vh; flex-direction: column; background: linear-gradient(135deg, #ff94c2, #ffd1f0); }
+    #landing h1 { font-size: 2.8rem; color: white; animation: fadeIn 2s ease forwards; }
+    #landing p { margin-top: 10px; font-size: 1.2rem; color: #fff; opacity: 0.9; }
+    #enterBtn { margin-top: 25px; padding: 14px 34px; font-size: 1.2rem; background: white; border-radius: 30px; border: none; cursor: pointer; animation: pop 1.2s infinite ease-in-out; }
+
+    @keyframes pop { 0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);} }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+
+    /* --- Common Sections --- */
+    section { padding: 70px 20px; }
+    h2 { text-align: center; margin-bottom: 25px; font-size: 2rem; color: #ff4fa3; }
+
+    /* --- Messages Section --- */
+    #messages { background: #fff; }
+    .message-card {
+      background: #ffe6f7;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 15px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-size: 1.1rem;
+    }
+
+    /* --- Game Section --- */
+    #game { background: #fff; min-height: 500px; position: relative; overflow: hidden; display: none; }
+    #score { position: absolute; top: 10px; left: 10px; font-weight: bold; font-size: 1.3rem; }
+
+    .balloon { position: absolute; width: 60px; cursor: pointer; animation: floatUp linear forwards; }
+    @keyframes floatUp { from{transform: translateY(100vh);} to{transform:translateY(-150px);} }
+
+    /* --- YOU DID IT Animation --- */
+    #celebrateMessage {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 40px 60px;
+      border-radius: 20px;
+      font-size: 2rem;
+      color: #ff4fa3;
+      box-shadow: 0 0 30px rgba(0,0,0,0.2);
+      display: none;
+      animation: popUp 0.8s ease forwards;
+      text-align: center;
+    }
+
+    @keyframes popUp {
+      from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+      to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti"></script>
+</head>
+<body>
+
+  <!-- Landing Section -->
+  <section id="landing" class="center">
+    <h1>Happy Birthday, Nissi! 🎉</h1>
+    <p>You’re loved more than you know 💗</p>
+    <button id="enterBtn" onclick="enterSite()">This Way 🎀</button>
+  </section>
+
+  <!-- Messages Section (kept!) -->
+  <section id="messages">
+    <h2>💌 People Had Alot Of Sweet Things To Say 💌</h2>
+    <div class="message-card">Happy Birthday Supreme Leader, you make everyones life that little bit better. Enjoy your day💗🥂<br>– Badman ✨</div>
+    <div class="message-card">To more life, joy, laughter, and blessings! 🎀 <br>– JEAN</div>
+    <div class="message-card">Happy Birthday Nissi, 🥂 to more life and blessings 💗💗<br>- NAA 💗</div>
+    <div class="message-card">Happy Birthday, Enjoy your day kiddo🥂<br>- MICHAEL</div>
+  </section>
+
+  <!-- Game Section -->
+  <section id="game">
+    <h2>🎈 Balloon Pop Game 🎈(Pop for your gift)</h2>
+    <div id="score">Score: 0</div>
+  </section>
+
+  <!-- Celebrate Message (hidden initially) -->
+  <div id="celebrateMessage"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="music.mp3" preload="auto" loop></audio>
+
+<script>
+  let score = 0;
+  const target = 10;
+
+  function enterSite() {
+    confetti();
+    document.getElementById("landing").style.display = "none";
+    document.getElementById("messages").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    // Play music when user clicks
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.5;  // optional volume
+    music.play().catch(e => console.log("Music failed to play: ", e));
+
+    startGame();
+  }
+
+  function startGame() {
+    setInterval(createBalloon, 1200);
+  }
+
+  function createBalloon() {
+    if (score >= target) return;
+
+    const game = document.getElementById("game");
+    const balloon = document.createElement("img");
+    balloon.src = "https://cdn-icons-png.flaticon.com/512/742/742751.png";
+    balloon.classList.add("balloon");
+    balloon.style.left = Math.random() * (game.offsetWidth - 60) + "px";
+    balloon.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+    balloon.onclick = function () {
+      score++;
+      document.getElementById("score").innerText = "Score: " + score;
+      confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
+      balloon.remove();
+
+      if (score === target) {
+        showWinAnimation();
+      }
+    };
+
+    game.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 6000);
+  }
+
+  function showWinAnimation() {
+    const msg = document.getElementById("celebrateMessage");
+    msg.innerHTML = `🎉 YOU DID IT! 🎉<br><br>Let's party a bit before your gift! 🎶<br>
+                     Redirecting in <span id="countdown">10</span> seconds...<br>Oh Dance erh🙄`;
+    msg.style.display = "block";
+
+    // extra confetti
+    confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+    confetti({ particleCount: 200, spread: 100, origin: { y: 0.2 } });
+
+    // 10-second countdown before redirect
+    let countdown = 15;
+    const countdownEl = document.getElementById("countdown");
+    const interval = setInterval(() => {
+        countdown--;
+        countdownEl.textContent = countdown;
+        if (countdown <= 0) {
+            clearInterval(interval);
+            window.location.href = "Gift.html"; // Redirect after countdown
+        }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
